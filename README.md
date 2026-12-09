@@ -6,7 +6,7 @@ Unternehmen stellen MINT-Studierenden **echte Aufgaben** statt Stellenanzeigen. 
 
 ## Ein Teamprojekt
 
-Entstanden im Rahmen der **Hack WG** (Wintersemester 2026/27), gemeinsam in fünf Köpfen, von der Recherche über Problemdefinition, Prototyp und Lean Canvas bis zum Go-to-Market. Dieses Repo enthält den Prototyp (Phase 3) und die Präsentationsfolien.
+Entstanden im Rahmen der **Hack WG** am HPI (Wintersemester 2026/27), gemeinsam in fünf Köpfen, von der Recherche über Problemdefinition, Prototyp und Lean Canvas bis zum Go-to-Market. Dieses Repo enthält den Prototyp (Phase 3) und die Präsentationsfolien.
 
 **Team:** Maxim Eichmann · Junxiang Huang · Johannes Golde · Leonard Kagerer · Joline Boldt
 
