@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orvo Task – Handy-Ansicht</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:grid;place-items:center;background:radial-gradient(700px 700px at 50% 40%,#2a2150 0%,#07080b 70%) #07080b;font-family:system-ui,sans-serif}
+/* Platzhalter in skalierter Größe, damit das Handy mittig bleibt */
+.fit{width:calc(418px * var(--s,1));height:calc(788px * var(--s,1))}
+.phone{position:relative;width:418px;height:788px;padding:14px;border-radius:62px;background:#1b1d24;box-shadow:0 0 0 2px #565c70,0 30px 80px rgba(0,0,0,.7);transform:scale(var(--s,1));transform-origin:top left}
+.screen{display:flex;flex-direction:column;width:390px;height:760px;border-radius:48px;overflow:hidden;background:#101117}
+.status{flex:none;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;color:#f5f6fa;font-size:15px;font-weight:600}
+.island{width:110px;height:30px;border-radius:20px;background:#000}
+.battery{width:26px;height:13px;border:1.5px solid #f5f6fa;border-radius:4px;padding:1.5px}
+.battery::before{content:"";display:block;width:75%;height:100%;background:#f5f6fa;border-radius:1px}
+iframe{flex:1;width:100%;border:0;min-height:0}
+.home{flex:none;height:24px;display:grid;place-items:center}
+.home::before{content:"";width:130px;height:5px;border-radius:3px;background:#f5f6fa}
+.key{position:absolute;width:4px;background:#565c70;border-radius:3px}
+/* Auf einem echten Handy: ohne Rahmen, App füllt den Bildschirm */
+@media (max-width:500px){
+  .fit{width:100%;height:100%}
+  .phone{width:100%;height:100%;padding:0;border-radius:0;box-shadow:none;transform:none}
+  .screen{width:100%;height:100%;border-radius:0}
+  .status,.home,.key{display:none}
+}
+</style>
+</head>
+<body>
+<div class="fit">
+  <div class="phone">
+    <span class="key" style="left:-5px;top:170px;height:60px"></span>
+    <span class="key" style="left:-5px;top:244px;height:60px"></span>
+    <span class="key" style="right:-5px;top:210px;height:92px"></span>
+    <div class="screen">
+      <div class="status" aria-hidden="true"><span id="time"></span><span class="island"></span><span class="battery"></span></div>
+      <iframe src="index.html" title="Orvo Task App" allow="clipboard-write; web-share"></iframe>
+      <div class="home" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+<script>
+// Handy so groß wie möglich ins Fenster setzen
+function fit() {
+  const s = Math.min(1.8, (innerHeight - 12) / 788, (innerWidth - 24) / 418);
+  document.documentElement.style.setProperty('--s', s);
+}
+function clock() {
+  document.getElementById('time').textContent = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+}
+addEventListener('resize', fit);
+fit(); clock(); setInterval(clock, 10000);
+</script>
+</body>
+</html>
